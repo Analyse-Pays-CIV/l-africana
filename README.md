@@ -6,7 +6,7 @@ Site statique (HTML, CSS, JavaScript), sans installation.
 
 ## Pages
 - `index.html` Accueil
-- `carte.html` La carte complète, avec commande WhatsApp
+- `carte.html` La carte par rubriques (onglets), avec commande WhatsApp
 - `emporter.html` Sandwichs et formules à emporter
 - `bar.html` Cocktails, vins, champagnes, whiskys, jus
 - `evenements.html` Salle privée et fêtes
@@ -22,3 +22,6 @@ Site statique (HTML, CSS, JavaScript), sans installation.
 ## Modifier un prix
 Ouvrir `carte.html`, `emporter.html` ou `bar.html`, chercher le plat, changer le montant dans `<span class="prix">`.
 Le panier WhatsApp lit les prix directement dans la page, rien d'autre à changer.
+
+## Référencement
+`sitemap.xml`, `robots.txt`, `og-image.jpg` (aperçu WhatsApp/Facebook) et `favicon.svg` sont inclus.
