@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réserver chez L'Africana</title>
+<meta name="description" content="Réservez une table ou demandez un devis pour votre groupe chez L'Africana, 103 rue Brancion, Paris 15e. Tél. +33 6 18 36 49 47.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"L'Africana","servesCuisine":["Africaine","Française"],"telephone":"+33618364947","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"15:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"19:00","closes":"23:00"}],"address":{"@type":"PostalAddress","streetAddress":"103 rue Brancion","postalCode":"75015","addressLocality":"Paris","addressCountry":"FR"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html">L'AFRICANA</a>
+    <nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="carte.html">La carte</a><a href="emporter.html">À emporter</a><a href="bar.html">Le bar</a><a href="evenements.html">Salle &amp; fêtes</a><a href="ambiance.html">L'ambiance</a><a href="contact.html" aria-current="page">Réserver</a></nav>
+    <a class="btn petit" href="contact.html">Réserver</a>
+  </div>
+</header>
+<div class="motif" aria-hidden="true"></div>
+<main>
+  <div class="entete-page">
+    <div class="wrap">
+      <p class="sur-titre">103 rue Brancion · Paris 15e</p>
+      <h1>Réserver <em>une table</em></h1>
+    </div>
+  </div>
+  <section class="contact" style="padding-top:40px">
+    <div class="wrap">
+      <div>
+        <p class="lead">Remplissez ces champs. Le bouton ouvre WhatsApp avec votre message déjà écrit, il ne reste qu'à l'envoyer.</p>
+        <form id="resa" onsubmit="return false">
+          <div>
+            <label for="type">Votre demande</label>
+            <select id="type">
+              <option value="resa">Réserver une table</option>
+              <option value="devis">Demander un devis pour un groupe ou une fête</option>
+            </select>
+          </div>
+          <div>
+            <label for="nom">Votre nom</label>
+            <input id="nom" type="text" autocomplete="name">
+          </div>
+          <div class="duo">
+            <div>
+              <label for="date">Date</label>
+              <input id="date" type="date">
+            </div>
+            <div>
+              <label for="heure">Heure</label>
+              <input id="heure" type="time" value="20:00">
+            </div>
+          </div>
+          <div>
+            <label for="pers">Nombre de personnes</label>
+            <input id="pers" type="number" min="1" max="200" value="2">
+          </div>
+          <a class="btn" id="envoyer" href="#" target="_blank" rel="noopener">Envoyer par WhatsApp</a>
+          <p class="aide">Vous préférez téléphoner ? Appelez le <strong>+33 6 18 36 49 47</strong>.</p>
+        </form>
+      </div>
+      <div>
+        <h2 style="font-size:2rem">Nous trouver</h2>
+        <dl class="infos">
+          <dt>Horaires</dt>
+          <dd class="horaires"><div><span>Midi</span><span>12h00 – 15h00</span></div><div><span>Soir</span><span>19h00 – 23h00</span></div><p class="aide" style="margin-top:8px">Ouvert tous les jours. Réservation conseillée.</p></dd>
+          <dt>Adresse</dt>
+          <dd>103 rue Brancion<br>75015 Paris</dd>
+          <dt>Téléphone et WhatsApp</dt>
+          <dd><a href="tel:+33618364947">+33 6 18 36 49 47</a></dd>
+          <dt>Plan</dt>
+          <dd><a href="https://www.google.com/maps/search/?api=1&amp;query=103+rue+Brancion+75015+Paris" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="motif" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <p><b>L'AFRICANA</b></p>
+    <p>Restaurant africain et cuisines du monde · 103 rue Brancion, 75015 Paris · +33 6 18 36 49 47</p>
+    <p><a href="index.html">Accueil</a> · <a href="carte.html">La carte</a> · <a href="emporter.html">À emporter</a> · <a href="bar.html">Le bar</a> · <a href="evenements.html">Salle &amp; fêtes</a> · <a href="ambiance.html">L'ambiance</a> · <a href="contact.html">Réserver</a></p>
+    <p>© 2026 L'Africana</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var NUM="33618364947";
+  var ids=["type","nom","date","heure","pers"];
+  var el={};ids.forEach(function(i){el[i]=document.getElementById(i)});
+  var lien=document.getElementById("envoyer");
+  function maj(){
+    var nom=el.nom.value.trim(), date=el.date.value, heure=el.heure.value, pers=el.pers.value;
+    var jour=date?new Date(date+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}):"[date à préciser]";
+    var s=Number(pers)>1?"s":"";
+    var msg = el.type.value==="devis"
+      ? "Bonjour, je souhaite un devis pour un repas de groupe chez L'Africana : "+(pers||"?")+" personne"+s+", le "+jour+"."+(nom?" Nom : "+nom+".":"")+" Merci !"
+      : "Bonjour, je souhaite réserver une table chez L'Africana pour "+(pers||"?")+" personne"+s+" le "+jour+" à "+(heure||"[heure]")+"."+(nom?" Nom : "+nom+".":"")+" Merci !";
+    lien.href="https://wa.me/"+NUM+"?text="+encodeURIComponent(msg);
+  }
+  ids.forEach(function(i){el[i].addEventListener("input",maj);el[i].addEventListener("change",maj)});
+  if(location.hash==="#devis"){el.type.value="devis"}
+  maj();
+})();
+</script>
+</body>
+</html>
